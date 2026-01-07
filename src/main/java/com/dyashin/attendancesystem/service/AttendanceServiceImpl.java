@@ -22,6 +22,12 @@ public class AttendanceServiceImpl implements AttendanceService {
 	@Override
 	public void markAttendance(int studentId, LocalDate date, boolean present) {
 
+		Attendance existing = attendanceRepo.findAttendanceByStudentAndDate(studentId, date);
+
+		if (existing != null) {
+			throw new RuntimeException("Attendance already marked for this date");
+		}
+
 		Student student = studentRepo.findById(studentId).orElseThrow(() -> new RuntimeException("Student not found"));
 
 		Attendance attendance = new Attendance();
@@ -41,5 +47,10 @@ public class AttendanceServiceImpl implements AttendanceService {
 		} else {
 			return 0.0;
 		}
+	}
+
+	@Override
+	public Attendance getAttendanceByDate(int studentId, LocalDate date) {
+		return attendanceRepo.findAttendanceByStudentAndDate(studentId, date);
 	}
 }
