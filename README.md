@@ -17,4 +17,4 @@ Store daily attendance records and calculate attendance percentage.
 - MySQL
 - Lombok
 
-- Before running the project update username and password in config.properties
+### Before running the project update username and password in config.properties
