@@ -16,3 +16,5 @@ Store daily attendance records and calculate attendance percentage.
 - Spring Data JPA
 - MySQL
 - Lombok
+
+- Before running the project update username and password in config.properties
